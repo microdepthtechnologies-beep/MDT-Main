@@ -1,5 +1,5 @@
 /* One persistent set of controls, with touch targets and neutral MDT surfaces. */
-.catalogue-browser { --browse-offset: 100px; }
+.catalogue-browser { --browse-offset: calc(var(--site-header-stack-height, 152px) + var(--compact-shop-nav-height, 56px)); }
 .catalogue-browser .catalogue-layout { grid-template-columns: minmax(0,1fr); }
 .department-products { margin-bottom: 48px; }
 .department-products .section-caption h2 { font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -.04em; }
@@ -21,7 +21,7 @@
 .quick-view-status { padding: 32px 0; }
 .quick-view-details { border-top: 1px solid var(--border); padding: 24px 0; }
 .quick-view-details h2 { font-size: 22px; margin-bottom: 16px; }
-.enhanced-sidebar { position: sticky; top: var(--browse-offset); max-height: calc(100dvh - 125px); overflow-y: auto; padding: 0 14px 8px 2px; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; }
+.enhanced-sidebar { position: sticky; top: var(--browse-offset); max-height: calc(100dvh - var(--browse-offset) - 16px); overflow-y: auto; padding: 0 14px 8px 2px; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; }
 .enhanced-sidebar .filter-title { gap: 12px; padding-bottom: 14px; border: 0; flex-wrap: wrap; }
 .enhanced-sidebar .filter-title > div { display: flex; align-items: center; gap: 10px; }
 .enhanced-sidebar .filter-title h2 { font: 500 15px var(--font-body); }

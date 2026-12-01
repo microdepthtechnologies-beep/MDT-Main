@@ -3,6 +3,69 @@ import { test, expect } from "@playwright/test";
 const pages = ["/", "/about/", "/our-services/", "/software-licenses/", "/blog/", "/contact/"];
 const article = "/2026/09/28/11-branch-network-refresh-for-a-regional-sacco/";
 
+test("holiday banner and seasonal details appear without changing the site palette", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("note", { name: "Seasonal greeting from MDT" })).toContainText(
+    "may your holidays be bright with joyful connections, big ideas, and technology that moves us forward",
+  );
+  await expect(page.locator(".christmas-snowfall")).toBeAttached();
+  await expect(page.locator(".holiday-sash")).toContainText("SEASON’S GREETINGS");
+  const headerLogo = page.locator(".site-header .brand-logo");
+  const hatIsAligned = await headerLogo.evaluate(logo => {
+    const logoBox = logo.getBoundingClientRect();
+    const hatBox = logo.querySelector(".brand-logo-hat")?.getBoundingClientRect();
+    return !!hatBox && Math.abs(hatBox.left - logoBox.left) <= 10 && Math.abs(hatBox.top - logoBox.top) <= 16;
+  });
+  expect(hatIsAligned).toBe(true);
+  await expect(headerLogo.locator(".brand-logo-hat")).toHaveAttribute("aria-hidden", "true");
+  const logoCount = await page.locator(".brand-logo").count();
+  await expect(page.locator(".brand-logo .brand-logo-hat")).toHaveCount(logoCount);
+  await expect(page.locator(".site-footer .brand-logo-hat")).toHaveCount(1);
+  await expect(page.locator(".black-november-banner")).toHaveCount(0);
+  await expect.poll(() => page.locator("html").evaluate(element => getComputedStyle(element).getPropertyValue("--brand").trim())).toBe("#0062b9");
+});
+
+test("account pages use the same hat-topped company logo", async ({ page }) => {
+  await page.goto("/auth/signin/");
+  await expect(page.locator(".account-header .brand-logo-hat")).toBeAttached();
+});
+
+test("the complete header stays visible while scrolling on mobile and desktop", async ({ page }) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, 1000));
+
+    const stack = page.locator(".site-header-stack");
+    await expect.poll(() => stack.evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(0);
+    for (const selector of [".christmas-banner", ".utility-bar", ".site-header", ".utility-bar-contacts"]) {
+      await expect(page.locator(selector)).toBeInViewport();
+    }
+
+    const rows = await page.locator(".christmas-banner, .utility-bar, .site-header").evaluateAll(elements =>
+      elements.map(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return { top, bottom };
+      }),
+    );
+    expect(rows[1].top).toBeGreaterThanOrEqual(rows[0].bottom - 1);
+    expect(rows[2].top).toBeGreaterThanOrEqual(rows[1].bottom - 1);
+  }
+
+  await page.goto("/shop/");
+  await expect(page.locator(".catalogue-browse-tools")).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  const stickyRows = await page.locator(".site-header-stack, .shop-category-nav, .catalogue-browse-tools").evaluateAll(elements =>
+    elements.map(element => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return { top, bottom };
+    }),
+  );
+  expect(stickyRows[0].top).toBe(0);
+  expect(stickyRows[1].top).toBeGreaterThanOrEqual(stickyRows[0].bottom - 1);
+  expect(stickyRows[2].top).toBeGreaterThanOrEqual(stickyRows[1].bottom - 1);
+});
+
 test("light theme is fixed, branding stays readable and sections follow their displayed order", async ({ page }) => {
   for (const path of ["/", "/about/"]) {
     await page.goto(path);

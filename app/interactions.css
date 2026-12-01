@@ -74,6 +74,9 @@
   }
   :is(.site-header, .site-footer, .mobile-nav-dialog, .text-link) a > svg,
   .site-header button > svg { transition: transform .25s ease; }
+  .christmas-season :is(a, button):is(:hover, :focus-visible) > svg {
+    filter: drop-shadow(0 0 4px rgb(249 160 34 / 45%));
+  }
   :is(.site-footer a, .mobile-nav-dialog nav a, .text-link):focus-visible > .lucide-arrow-up-right,
   .site-header .header-contact:focus-visible > svg { transform: translate(2px, -2px); }
 }
@@ -91,4 +94,5 @@
   :is(.site-header, .site-footer, .mobile-nav-dialog) a:is(:hover, :focus-visible),
   :is(.site-header, .site-footer, .mobile-nav-dialog) :is(a, button):is(:hover, :focus-visible) > svg,
   .text-link:is(:hover, :focus-visible) > svg { transform: none; }
+  .christmas-season :is(a, button):is(:hover, :focus-visible) > svg { filter: none; }
 }
