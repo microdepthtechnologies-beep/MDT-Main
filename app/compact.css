@@ -4,6 +4,7 @@
 :root {
   --section-space: clamp(32px, 4vw, 52px);
   --layout-gap: clamp(24px, 3vw, 44px);
+  --site-header-stack-height: 152px;
   --compact-header-height: 72px;
   --compact-shop-nav-height: 56px;
 }
@@ -169,10 +170,10 @@
 
 /* Catalogue and product pages: fit more products without shrinking labels. */
 :root .catalogue-section { padding-block: 32px 40px; }
-:root .shop-category-nav { top: var(--compact-header-height); }
+:root .shop-category-nav { top: var(--site-header-stack-height); }
 :root .catalogue-section .catalogue-browse-tools {
-  top: calc(var(--compact-header-height) + var(--compact-shop-nav-height));
-  scroll-margin-top: calc(var(--compact-header-height) + var(--compact-shop-nav-height) + 12px);
+  top: calc(var(--site-header-stack-height) + var(--compact-shop-nav-height));
+  scroll-margin-top: calc(var(--site-header-stack-height) + var(--compact-shop-nav-height) + 12px);
 }
 :root .catalogue-heading { margin-bottom: 22px; padding-bottom: 18px; }
 :root .catalogue-heading h1 { font-size: clamp(28px, 2.8vw, 38px); }
@@ -241,7 +242,7 @@
   :root .account-form-panel { padding: 26px; }
 }
 @media (max-width: 700px) {
-  :root { --compact-header-height: 68px; --compact-shop-nav-height: 50px; }
+  :root { --site-header-stack-height: 150px; --compact-header-height: 68px; --compact-shop-nav-height: 50px; }
   :root .site-header .brand-logo { width: 120px; }
   :root .marketing-main .hq-hero-copy h1 { font-size: clamp(32px, 8vw, 46px); }
   :root .hq-hero-photo { height: 230px; border-radius: 72px 12px 52px 12px; }

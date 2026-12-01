@@ -11,6 +11,7 @@ import "./light-theme.css";
 import "./compact.css";
 import "./interactions.css";
 import { Providers } from "@/components/Providers";
+import { ChristmasDecor } from "@/components/ChristmasDecor";
 
 const sans = Jost({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const display = Sora({ variable: "--font-display", subsets: ["latin"], display: "swap" });
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" className={`${sans.variable} ${display.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="christmas-season min-h-full flex flex-col font-sans">
+        <ChristmasDecor />
         <Providers><div id="main-content" className="flex-1 flex flex-col">{children}</div></Providers>
       </body>
     </html>

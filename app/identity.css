@@ -17,6 +17,11 @@ h1, h2, h3 { font-family: var(--font-display), sans-serif; }
 .text-link { font-size: 15px; }
 .utility-bar { background: #000; font-size: 11px; }
 .header-inner { height: 86px; }
+.brand-logo-christmas { position: relative; }
+.brand-logo-hat { position: absolute; z-index: 1; top: -14px; left: -4px; width: 35px; height: 31px; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 18%)); transform-origin: 12px 25px; }
+.header-logo-link .brand-logo-hat { transition: transform .25s ease; }
+.header-logo-link:is(:hover, :focus-visible) .brand-logo-hat { transform: rotate(-8deg) translateY(-1px); }
+.footer-brand .brand-logo-hat { top: -4px; left: 6px; }
 .desktop-nav { font-size: 15px; }
 .header-contact { background: var(--red); }
 .header-contact:hover { background: var(--brand-dark); }
@@ -42,7 +47,8 @@ h1, h2, h3 { font-family: var(--font-display), sans-serif; }
 .hero-scroll { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; margin-top: 55px; color: #9aa09c; }
 .hero-scroll > span { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #3a3a3a; display: grid; place-items: center; }
 .hq-hero-art { position: relative; padding: 15px 15px 48px 0; }
-.black-november-sash { position: absolute; top: 16px; right: 16px; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: white; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 20px; border-radius: 4px 12px 12px 4px; box-shadow: 0 4px 16px rgba(0, 98, 185, 0.4); z-index: 10; }
+.holiday-sash { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: white; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 16px; border-radius: 4px 12px 12px 4px; box-shadow: 0 4px 16px rgb(0 98 185 / 30%); z-index: 10; }
+.holiday-sash svg { color: var(--accent-warm); }
 .hq-hero-photo { position: relative; height: 100%; min-height: 460px; border-radius: 110px 12px 12px 12px; overflow: hidden; }
 .hq-hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.35),transparent 50%,rgba(0,0,0,.2)); }
 .hq-hero-photo img { object-position: 60% center; animation: hero-settle 1.3s ease-out both; }
@@ -185,27 +191,37 @@ h1, h2, h3 { font-family: var(--font-display), sans-serif; }
 .home-contact input, .home-contact select, .home-contact textarea { font-size: 15px; border-radius: 6px; }
 .home-contact form > button { border-radius: 6px; }
 
-/* Black November banner */
-.black-november-banner { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%); border-bottom: 1px solid var(--brand); position: relative; overflow: hidden; }
-.black-november-banner::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgb(0 98 185 / 12%) 0%, transparent 50%); pointer-events: none; }
-.black-november-track { overflow: hidden; padding-block: 10px; white-space: nowrap; }
-.black-november-marquee { display: flex; width: max-content; animation: mdt-black-november-scroll 24s linear infinite; will-change: transform; }
-.black-november-group { display: flex; flex: 0 0 auto; align-items: center; gap: 60px; padding-right: 60px; }
-@keyframes mdt-black-november-scroll {
-  to { transform: translateX(-16.666667%); }
+.christmas-banner { position: relative; display: flex; min-height: 48px; align-items: center; justify-content: center; gap: 20px; overflow: hidden; padding: 9px 24px; border-bottom: 1px solid #c41e3a; background: linear-gradient(120deg, #1a1a1a 0%, #2d1f1f 30%, #1f2d1f 70%, #1a1a1a 100%); color: #ffffff; text-align: center; }
+.christmas-banner::before { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(196 30 58 / 12%), transparent 68%); content: ""; pointer-events: none; }
+.christmas-banner p { position: relative; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .025em; line-height: 1.5; color: #ffffff; opacity: 1; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.christmas-banner-flourish { position: relative; display: flex; flex: 0 0 auto; align-items: center; gap: 5px; color: #c41e3a; }
+.christmas-banner-flourish-end { color: #ffd700; }
+.christmas-banner-sparkle { color: #ffd700; animation: mdt-sparkle 2s ease-in-out infinite; }
+@keyframes mdt-sparkle {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
-.black-november-item { display: flex; align-items: center; gap: 12px; color: #f5f5f5; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.black-november-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: white; flex-shrink: 0; }
-.black-november-text { color: #e5e5e5; }
-.black-november-highlight { color: var(--brand); margin-left: 8px; }
+.christmas-snowfall { position: fixed; z-index: 35; inset: 0; overflow: hidden; pointer-events: none; }
+.christmas-snowflake { position: absolute; top: 0; color: var(--brand); opacity: .24; animation: mdt-christmas-drift var(--flake-duration) linear var(--flake-delay) infinite; }
+.christmas-snowflake-one { left: 7%; --flake-duration: 19s; --flake-delay: -7s; }
+.christmas-snowflake-two { left: 28%; color: var(--accent-warm); --flake-duration: 23s; --flake-delay: -16s; }
+.christmas-snowflake-three { left: 53%; --flake-duration: 21s; --flake-delay: -11s; }
+.christmas-snowflake-four { left: 76%; color: var(--accent-warm); --flake-duration: 24s; --flake-delay: -19s; }
+.christmas-snowflake-five { left: 93%; --flake-duration: 20s; --flake-delay: -3s; }
+@keyframes mdt-christmas-drift {
+  from { transform: translate3d(0, -8vh, 0) rotate(0); }
+  50% { transform: translate3d(12px, 48vh, 0) rotate(180deg); }
+  to { transform: translate3d(-8px, 104vh, 0) rotate(360deg); }
+}
 @media (max-width: 600px) {
-  .black-november-item { font-size: 10px; gap: 8px; }
-  .black-november-icon { width: 20px; height: 20px; }
-  .black-november-group { gap: 40px; padding-right: 40px; }
-  .black-november-sash { right: 40px; }
+  .christmas-banner { gap: 10px; padding-inline: 14px; }
+  .christmas-banner p { font-size: 10px; }
+  .christmas-banner-flourish { gap: 2px; }
+  .holiday-sash { right: 40px; font-size: 9px; }
+  .christmas-snowflake-two, .christmas-snowflake-four { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .black-november-marquee { animation: none; }
+  .christmas-snowflake, .christmas-banner-sparkle { display: none; animation: none; }
 }
 
 /* The shop: editorial framing, open photographic tiles, useful interactions. */

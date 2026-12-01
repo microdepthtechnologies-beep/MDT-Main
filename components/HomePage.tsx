@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, CircleCheck, Mail, MapPin, Phone, Store, Wrench } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, CircleCheck, Mail, MapPin, Phone, Sparkles, Store, Wrench } from "lucide-react";
 import type { siteContent } from "@/data/site-content";
 import { contact } from "@/data/company";
 import type { Brand, Testimonial } from "@/lib/brands";
@@ -34,6 +34,7 @@ export function HomePage({ content: c, brands, testimonials }: HomePageProps) {
           <a className="hero-scroll" href="#approach"><span><ArrowDown size={17} /></span>How we work with you</a>
         </div>
         <div className="hq-hero-art">
+          <div className="holiday-sash"><Sparkles size={13} aria-hidden="true" /> SEASON’S GREETINGS</div>
           <div className="hq-hero-photo"><MediaImage src={c.hero.image} alt={c.hero.imageAlt} fill preload sizes="(max-width:800px) 90vw, 48vw" className="object-cover" /><span className="photo-overline">{c.hero.caption}</span></div>
           <div className="hero-orbit" aria-hidden="true"><span /></div>
           <div className="hero-note"><CircleCheck size={25} strokeWidth={1.4} aria-hidden="true" /><div><strong>{c.hero.noteTitle}</strong><span>{c.hero.noteText}</span></div></div>
